@@ -1,5 +1,6 @@
 #include<iostream>
 #include<cmath>
+#include<algorithm>
 using namespace std;
 class Node{
 public:
@@ -21,6 +22,14 @@ public:
         this->sum = sum;
     }
 };
+class Penta{
+public:
+    int size;
+    int sum;
+    int mx;
+    int mn;
+    int level;
+};
 
 Data sizeSum(Node* root){
     if(root==NULL) return {0,0};
@@ -31,6 +40,19 @@ Data sizeSum(Node* root){
     int sum = root->val + left.sum + right.sum;
     return {size, sum};
 }
+
+Penta SizeSumMaxMinLevel(Node* root){
+    if(root==NULL) return {0, 0, INT_MIN, INT_MAX, 0};
+    Penta left = SizeSumMaxMinLevel(root->left);
+    Penta right = SizeSumMaxMinLevel(root->right);
+    int size = 1 + left.size + right.size;
+    int sum = root->val + left.sum + right.sum;
+    int mx = max(root->val, max(left.mx, right.mx));
+    int mn = min(root->val, min(left.mn, right.mn));
+    int level = 1 + max(left.level, right.level);
+    return {size, sum, mx, mn, level};
+}
+
 void printTree(Node* root){
     if(root==NULL) return;
     cout << root->val << " ";
