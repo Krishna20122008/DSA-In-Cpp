@@ -10,5 +10,5 @@ int main(){
         if(map.contains(ele) == 0) map[ele] = 1;
         else map[ele] = map[ele] + 1;
     }
-    for(pair<int, int> p : map) cout << p.first << " " << p.second << endl;
+    for(pair<int, int> p : map) cout << p.first << " " << p.second << endl; 
 }
